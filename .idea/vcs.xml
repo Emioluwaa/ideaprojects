@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/AirConditioner" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/Bank" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/Music" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/MyArrayList" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/MyBike" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/Projects" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/Stack" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/Television" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/bankAccount" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/bike" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/button" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/diary" vcs="Git" />
+  </component>
+</project>

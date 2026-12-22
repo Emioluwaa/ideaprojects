@@ -1,5 +1,7 @@
+
 import org.junit.Before;
 import org.junit.Test;
+
 import static org.junit.Assert.*;
 
 public class DiaryTest {
@@ -8,7 +10,7 @@ public class DiaryTest {
 
     @Before
     public void setUp() {
-        diary = new Diary("Samuel", "1234");
+        diary = new Diary("Emioluwa", "1234");
     }
 
     @Test
@@ -23,8 +25,9 @@ public class DiaryTest {
     }
 
     @Test
-    public void testUnlockDiaryWithWrongPasswordRemainsLocked() {
-        diary.unlockDiary("0000");
+    public void testUnlockDiaryWithWrongPasswordThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> diary.unlockDiary("0000"));
+
         assertTrue(diary.isLocked());
     }
 
@@ -40,9 +43,11 @@ public class DiaryTest {
     @Test
     public void testCreateAndFindEntryById() {
         diary.unlockDiary("1234");
+
         diary.createEntry("My First Day", "Today was a good day");
 
         Entry entry = diary.findEntryById(1);
+
         assertNotNull(entry);
         assertEquals(1, entry.getId());
         assertEquals("My First Day", entry.getTitle());
@@ -53,11 +58,13 @@ public class DiaryTest {
     @Test
     public void testUpdateEntry() {
         diary.unlockDiary("1234");
+
         diary.createEntry("Old Title", "Old Body");
 
         diary.updateEntry(1, "New Title", "New Body");
 
         Entry entry = diary.findEntryById(1);
+
         assertEquals("New Title", entry.getTitle());
         assertEquals("New Body", entry.getBody());
     }
@@ -65,42 +72,78 @@ public class DiaryTest {
     @Test
     public void testDeleteEntry() {
         diary.unlockDiary("1234");
+
         diary.createEntry("My First Day", "Today was a good day");
 
         diary.deleteEntry(1);
 
-        assertNull(diary.findEntryById(1));
+        assertThrows(IllegalArgumentException.class, () -> diary.findEntryById(1));
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testCannotCreateEntryWhenLocked() {
-        diary.createEntry("Secret", "Should fail");
+        assertThrows(IllegalStateException.class, () -> diary.createEntry("Secret", "Should fail"));
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testCannotFindEntryWhenLocked() {
         diary.unlockDiary("1234");
         diary.createEntry("Secret", "Saved");
         diary.lockDiary();
 
-        diary.findEntryById(1);
+        assertThrows(IllegalStateException.class, () -> diary.findEntryById(1));
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testCannotUpdateEntryWhenLocked() {
         diary.unlockDiary("1234");
         diary.createEntry("Secret", "Saved");
         diary.lockDiary();
 
-        diary.updateEntry(1, "New", "Body");
+        assertThrows(IllegalStateException.class, () -> diary.updateEntry(1, "New", "Body"));
     }
 
-    @Test(expected = IllegalStateException.class)
+    @Test
     public void testCannotDeleteEntryWhenLocked() {
         diary.unlockDiary("1234");
         diary.createEntry("Secret", "Saved");
         diary.lockDiary();
 
-        diary.deleteEntry(1);
+        assertThrows(IllegalStateException.class, () -> diary.deleteEntry(1));
+    }
+
+    @Test
+    public void testFindNonExistentEntryThrowsException() {
+        diary.unlockDiary("1234");
+
+        assertThrows(IllegalArgumentException.class, () -> diary.findEntryById(1));
+    }
+
+    @Test
+    public void testUpdateNonExistentEntryThrowsException() {
+        diary.unlockDiary("1234");
+
+        assertThrows(IllegalArgumentException.class, () -> diary.updateEntry(1, "New Title", "New Body"));
+    }
+
+    @Test
+    public void testDeleteNonExistentEntryThrowsException() {
+        diary.unlockDiary("1234");
+
+        assertThrows(IllegalArgumentException.class, () -> diary.deleteEntry(1));
+    }
+
+    @Test
+    public void testCreateEntryWithEmptyTitleThrowsException() {
+        diary.unlockDiary("1234");
+
+        assertThrows(IllegalArgumentException.class, () -> diary.createEntry("", "Today was a good day"));
+    }
+
+    @Test
+    public void testCreateEntryWithEmptyBodyThrowsException() {
+        diary.unlockDiary("1234");
+
+        assertThrows(IllegalArgumentException.class, () -> diary.createEntry("My First Day", ""));
     }
 }
